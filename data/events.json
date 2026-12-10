@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "about": "Liste des événements lue par le menu « Where to start » depuis Supabase Storage. Les textes (3 langues) sont dans js/content.js, rangés sous le même id.",
+  "events": [
+    { "id": "mary",    "code": "E1", "depth": 0,     "year": "1872",      "image": "thumb_mary.webp",    "sound": "sound_mary.mp3",    "accent": "#9dffcf", "state": "unsolved" },
+    { "id": "bermuda", "code": "E2", "depth": 0,     "year": "1945",      "image": "thumb_bermuda.webp", "sound": "sound_bermuda.mp3", "accent": "#ff4a3a", "state": "explained" },
+    { "id": "bloop",   "code": "E3", "depth": 1000,  "year": "1997",      "image": "thumb_bloop.webp",   "sound": "sound_bloop.mp3",   "accent": "#53e6ff", "state": "explained" },
+    { "id": "titanic", "code": "E4", "depth": 3800,  "year": "1912",      "image": "thumb_titanic.webp", "sound": "sound_titanic.mp3", "accent": "#ffb36a", "state": "found" },
+    { "id": "nemo",    "code": "E5", "depth": 4000,  "year": "1971",      "image": "thumb_nemo.webp",    "sound": "sound_nemo.mp3",    "accent": "#6f8bff", "state": "in-use" },
+    { "id": "mariana", "code": "E6", "depth": 10935, "year": "1960",      "image": "thumb_mariana.webp", "sound": "sound_mariana.mp3", "accent": "#ff6fd6", "state": "reached" }
+  ]
+}

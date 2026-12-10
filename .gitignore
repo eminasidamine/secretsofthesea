@@ -1,0 +1,7 @@
+renders/raw/
+sounds/raw/
+*.blend
+*.blend1
+.claude/
+.env
+supabase1

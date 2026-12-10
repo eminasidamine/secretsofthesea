@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secrets of the Sea</title>
+  <meta name="description" content="Six true ocean mysteries, from the surface to 10,935 m: the Mary Celeste, the Bermuda Triangle, the Bloop, the Titanic, Point Nemo and the Mariana Trench.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <script type="importmap">{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+  <script src="vendor/supabase/supabase.js"></script>
+  <script>
+    // Ouvert par double-clic (file://) : les navigateurs bloquent les modules JavaScript, le site ne peut pas marcher.
+    if (location.protocol === "file:") document.addEventListener("DOMContentLoaded", () => {
+      document.body.insertAdjacentHTML("afterbegin",
+        '<div style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:24px;background:#061118;color:#e7ecef;font:16px/1.6 system-ui,sans-serif">' +
+        '<div style="max-width:560px"><h1 style="font-size:24px;margin:0 0 12px">This page must be opened through a web server</h1>' +
+        '<p>Le site ne marche pas en double-cliquant sur index.html. Dans un terminal, dans ce dossier, tapez :</p>' +
+        '<pre style="background:#0d1f2a;padding:12px;white-space:pre-wrap">python3 -m http.server 8765</pre>' +
+        '<p>puis ouvrez <b>http://localhost:8765</b> dans le navigateur.</p></div></div>');
+    });
+  </script>
+  <script type="module" src="js/app.js?v=4"></script>
+</head>
+<body>
+  <!-- Décor fixe : rendus Blender qui se fondent au fil de la plongée -->
+  <div id="stage" aria-hidden="true">
+    <div id="layers"></div>
+    <canvas id="gl"></canvas>
+    <canvas id="fx"></canvas>
+    <div class="veil"></div>
+  </div>
+
+  <header class="top">
+    <a class="brand" href="#top"><b data-t="nav.brand"></b><span data-t="nav.role"></span></a>
+    <nav class="links">
+      <a href="#files" data-t="nav.files"></a>
+      <a href="#proof" data-t="nav.proof"></a>
+      <a href="#timeline" data-t="nav.timeline"></a>
+      <a href="#end" data-t="nav.end"></a>
+    </nav>
+    <button class="snd-btn" id="snd" aria-pressed="false"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i><span id="snd-label">Sound off</span></button>
+    <div class="lang-menu" id="lang-menu">
+      <button class="lang-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+        <span id="lang-cur">EN</span><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+      </button>
+      <ul class="lang-list" id="lang-list" role="listbox">
+        <li><button role="option" data-lang="en"><b>EN</b> English</button></li>
+        <li><button role="option" data-lang="fr"><b>FR</b> Français</button></li>
+        <li><button role="option" data-lang="ar" lang="ar"><b>ع</b> العربية</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Rail de plongée : profondeur + les six chapitres, cliquables -->
+  <nav id="gauge" aria-label="Chapters">
+    <p class="rail-depth"><span id="gauge-value">0 m</span></p>
+    <ol class="rail" id="rail"></ol>
+    <i class="rail-bar"><b id="gauge-fill"></b></i>
+  </nav>
+
+  <main>
+    <section class="hero" id="top" data-bg="hero" data-key="0">
+      <div class="wrap hero-grid">
+        <h1 class="hero-title"><span data-t="hero.a"></span> <span data-t="hero.b"></span></h1>
+        <div class="hero-copy">
+          <p class="label" data-t="hero.kicker"></p>
+          <p data-t="hero.p1"></p>
+          <p data-t="hero.p2"></p>
+          <div class="ctas"><a class="u" href="#ch-mary" data-t="hero.cta2"></a><a class="u" href="#files" data-t="hero.cta1"></a></div>
+        </div>
+        <dl class="stats" id="stats"></dl>
+        <p class="scroll-cue"><i></i><span data-t="hero.scroll"></span></p>
+      </div>
+    </section>
+
+    <div id="chapters"></div>
+
+    <section class="proof" id="proof" data-bg="ch_bermuda" data-key="7">
+      <div class="wrap proof-grid">
+        <div class="proof-head reveal">
+          <p class="label"><span data-t="proof.kicker"></span> · <b class="chip">E2</b></p>
+          <p class="proof-text" data-t="proof.text"></p>
+          <p class="src" data-t="proof.source"></p>
+        </div>
+        <div class="boxes">
+          <div class="box warn reveal"><p class="label" data-t="proof.legendK"></p><p data-t="proof.legend"></p></div>
+          <div class="box ok reveal"><p class="label" data-t="proof.factK"></p><p data-t="proof.fact"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="centre" data-img="centre.webp">
+      <img class="bg" alt="">
+      <div class="wrap centre-copy reveal">
+        <p class="label"><span data-t="centre.kicker1"></span><br><span data-t="centre.kicker2"></span></p>
+        <h2 class="display" data-t="centre.title"></h2>
+        <p class="strong" data-t="centre.sub"></p>
+        <p class="dot" data-t="centre.note"></p>
+        <ol class="index" id="index"></ol>
+      </div>
+    </section>
+
+    <section class="blk where" id="files">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 class="h" data-t="where.title"></h2>
+          <p class="strong" data-t="where.sub"></p>
+        </header>
+        <div class="cards" id="cards"></div>
+        <p class="swipe-hint" data-t="ui.swipe"></p>
+      </div>
+    </section>
+
+    <section class="blk timeline" id="timeline">
+      <div class="wrap tl-grid">
+        <header class="tl-head">
+          <h2 class="h" data-t="timeline.title"></h2>
+          <p data-t="timeline.sub"></p>
+          <button class="u" id="more" data-t="timeline.more"></button>
+        </header>
+        <div class="rows" id="rows"></div>
+      </div>
+    </section>
+
+    <section class="end" id="end" data-img="ending.webp">
+      <img class="bg" alt="">
+      <div class="wrap end-copy">
+        <h2 class="display end-a" data-t="end.a"></h2>
+        <div class="end-line"><h2 class="display end-b" data-t="end.b"></h2><button class="ghost" id="share" data-t="end.share"></button></div>
+        <div class="end-rows">
+          <div><span data-t="end.r2"></span><select class="lang-select" data-lang-select aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="ar" lang="ar">العربية</option></select></div>
+          <div><span data-t="end.r3"></span><a class="u" href="#top" data-t="end.r3a"></a></div>
+        </div>
+        <footer class="foot"><p data-t="end.note"></p><p data-t="end.copy"></p></footer>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="story" aria-labelledby="st-title">
+    <div class="st">
+      <div class="st-top">
+        <label class="st-langs"><span data-t="story.readIn"></span><select class="lang-select" data-lang-select aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="ar" lang="ar">العربية</option></select></label>
+        <div class="st-tools"><button class="btn line" id="st-listen" data-listen="" aria-pressed="false"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i><span data-t="ui.listen"></span></button>
+        <button class="close" id="st-close" aria-label="Close">✕</button></div>
+      </div>
+      <img class="st-img" id="st-img" alt="">
+      <p class="label" id="st-kicker"></p>
+      <h2 class="display" id="st-title"></h2>
+      <dl class="st-meta" id="st-meta"></dl>
+      <div id="st-body" class="st-body"></div>
+      <div class="boxes small">
+        <div class="box warn"><p class="label" data-t="story.legend"></p><p id="st-legend"></p></div>
+        <div class="box ok"><p class="label" data-t="story.fact"></p><p id="st-fact"></p></div>
+      </div>
+      <div class="st-nav"><button class="u" id="st-prev"></button><button class="u" id="st-next"></button></div>
+    </div>
+  </dialog>
+</body>
+</html>
